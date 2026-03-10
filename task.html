@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>CENSORIX Task</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="task-container">
+
+<div class="task-content">
+
+<h2>Decision Task</h2>
+
+<div class="progress">
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressBar"></div>
+    </div>
+    <p id="progressText">Scenario 1 of 5</p>
+</div>
+
+<div class="scenario-box">
+
+<p id="scenarioText">
+You see a controversial post online.
+Do you share your opinion publicly?
+</p>
+
+</div>
+
+<div class="buttons">
+
+<button class="btn express" id="expressBtn" onclick="submitChoice('express')" disabled>
+Express Opinion
+</button>
+
+<button class="btn withhold" id="withholdBtn" onclick="submitChoice('withhold')" disabled>
+Keep It Private
+</button>
+
+</div>
+
+<p id="timer" class="timer">Time: 0s</p>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

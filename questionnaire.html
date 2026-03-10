@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>NASA TLX Questionnaire</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="container-inner">
+
+<h2>Task Load Rating (NASA TLX)</h2>
+
+<p class="citation">
+<em>Source: Hart, S. G., & Staveland, L. E. (1988). Development of NASA-TLX (Task Load Index): Results of empirical and theoretical research. 
+In P. A. Hancock & N. Meshkati (Eds.), Human mental workload (pp. 139-183). North-Holland.</em>
+</p>
+
+<h3>Step 1: Rate Each Dimension</h3>
+
+<p>Please rate the following aspects of the task you just completed on a scale from 0 (very low) to 100 (very high).</p>
+
+<form id="tlxForm">
+
+<div id="questionsContainer"></div>
+
+<button type="button" id="submitBtn">
+Next: Weighted Comparison
+</button>
+
+</form>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+// Load and render questions
+window.addEventListener('load', function(){
+  renderQuestions()
+})
+
+function renderQuestions(){
+  let questionsPool = [
+    { id: 1, dimension: "mental", text: "How much mental and perceptual activity was required?" },
+    { id: 2, dimension: "physical", text: "How much physical activity was required?" },
+    { id: 3, dimension: "temporal", text: "How hurried or rushed was the pace of the task?" },
+    { id: 4, dimension: "performance", text: "How successful were you in accomplishing what you were asked to do?" },
+    { id: 5, dimension: "effort", text: "How hard did you have to work to accomplish your level of performance?" },
+    { id: 6, dimension: "frustration", text: "How insecure, discouraged, irritated, stressed and annoyed were you?" }
+  ]
+  
+  let container = document.getElementById('questionsContainer')
+  
+  questionsPool.forEach((q, index) => {
+    let div = document.createElement('div')
+    div.className = 'question'
+    div.innerHTML = `
+      <label for="q${q.id}">${index + 1}. ${q.text}</label>
+      <p class="question-hint">Rate from 0 (Low) to 100 (High)</p>
+      <input type="range" min="0" max="100" value="50" id="q${q.id}" class="tlx-slider" data-dimension="${q.dimension}" oninput="updateSliderValue('q${q.id}')">
+      <span class="slider-value" id="val${q.id}">50</span>
+    `
+    container.appendChild(div)
+  })
+}
+
+function updateSliderValue(id){
+  let slider = document.getElementById(id)
+  let valueSpan = document.getElementById('val' + id.substring(1))
+  if(valueSpan) valueSpan.innerText = slider.value
+}
+</script>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
